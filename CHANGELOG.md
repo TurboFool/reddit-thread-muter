@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-24
+
+### Fixed
+- **Top-right "Mute post" alignment on Shreddit `/notifications`** (`src/content.js`, `src/content.css`):
+  - Targeted Reddit's exact `<notification-item>` / `<rpl-inbox-row>` structure confirmed via Chrome DevTools.
+  - Placed the button as a normal-flow flex child (`order: 99; flex: 0 0 auto; align-self: flex-start; margin: 2px 0 0 12px;`) directly inside `<rpl-inbox-row>`, aligning it cleanly in the top-right corner of every notification without absolute positioning or overlapping avatars/text/thumbnails.
+
 ## [1.0.3] - 2026-12-24
 
 ### Fixed

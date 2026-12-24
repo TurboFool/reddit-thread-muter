@@ -1,6 +1,6 @@
 {
   "name": "reddit-thread-muter",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "Chrome MV3 extension to turn off reply notifications for all of your comments on a specific Reddit post.",

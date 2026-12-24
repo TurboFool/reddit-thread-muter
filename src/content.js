@@ -1277,7 +1277,14 @@
     const oldThing = anchor.closest('.thing.message, .thing.comment, .thing.link');
     if (oldThing) return oldThing;
 
-    // Modern Shreddit notification rows: pick the first (innermost) single-item row container
+    // Exact modern Shreddit notification item wrapper
+    const notifItem = anchor.closest('notification-item');
+    if (notifItem) return notifItem;
+
+    const rplRow = anchor.closest('rpl-inbox-row');
+    if (rplRow) return rplRow;
+
+    // Fallback for other Reddit notification layouts
     let curr = anchor;
     let firstSizedContainer = null;
     for (let depth = 0; depth < 8 && curr && curr !== document.body; depth++) {
@@ -1354,16 +1361,26 @@
     return best;
   }
 
-  function injectInlineMuteButton(card, anchor, postId) {
+  function injectInlineMuteButton(target, anchor, postId) {
     const btn = createInlineMuteButton(postId);
-    const oldButtons = card.querySelector(':scope > .entry .flat-list.buttons');
+    const oldButtons = target.querySelector(':scope > .entry .flat-list.buttons');
     if (oldButtons) {
       oldButtons.appendChild(el('li', null, [btn]));
       return;
     }
 
-    if (card.tagName !== 'A' && card.getRootNode() === document && !card.closest('a')) {
-      card.appendChild(btn);
+    // Modern Shreddit: place as a right-aligned top flex item inside <rpl-inbox-row>
+    const rplRow = target.tagName === 'RPL-INBOX-ROW'
+      ? target
+      : (target.querySelector && target.querySelector('rpl-inbox-row'));
+    if (rplRow) {
+      btn.classList.add('rpm-mute-btn-shreddit-top-right');
+      rplRow.appendChild(btn);
+      return;
+    }
+
+    if (target.tagName !== 'A' && target.getRootNode() === document && !target.closest('a')) {
+      target.appendChild(btn);
       return;
     }
 
@@ -1530,7 +1547,8 @@
       const innerRow = findNotificationRowContainer(anchor);
       if (!innerRow || innerRow.tagName === 'BODY' || innerRow.tagName === 'MAIN' || innerRow === feedRoot) continue;
       const isOldRedditRow = innerRow.classList && innerRow.classList.contains('thing');
-      const card = isOldRedditRow ? innerRow : findFullWidthNotificationHost(innerRow);
+      const isShredditItem = innerRow.tagName === 'NOTIFICATION-ITEM' || innerRow.tagName === 'RPL-INBOX-ROW';
+      const card = (isOldRedditRow || isShredditItem) ? innerRow : findFullWidthNotificationHost(innerRow);
       if (!card || card.tagName === 'BODY' || card.tagName === 'MAIN' || card === feedRoot) continue;
 
       card.setAttribute('data-rpm-post-id', postId);
@@ -1538,7 +1556,7 @@
 
       if (!processedAnchors.has(card) && !card.querySelector('.rpm-mute-btn')) {
         processedAnchors.add(card);
-        injectInlineMuteButton(innerRow, anchor, postId);
+        injectInlineMuteButton(isShredditItem ? card : innerRow, anchor, postId);
       }
     }
 
