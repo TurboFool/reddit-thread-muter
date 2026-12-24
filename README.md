@@ -54,15 +54,47 @@ reddit-thread-muter/
 
 ---
 
-## Load the Extension in Chrome
+## Install from GitHub
 
-No build step is needed.
+No build step or Node.js installation is required to use the extension in Chrome (or other Chromium browsers like Edge, Brave, and Arc).
 
-1. Open Chrome and navigate to `chrome://extensions`.
-2. Toggle **Developer mode** on (top-right corner).
-3. Click **Load unpacked**.
-4. Select your local clone/folder of `reddit-thread-muter`.
-5. Pin **Reddit Post Notification Muter** from the toolbar puzzle-piece menu for quick access.
+### Option 1: Download ZIP (easiest)
+
+1. Go to the [latest release](https://github.com/TurboFool/reddit-thread-muter/releases) (or click the green **`<> Code`** button on GitHub → **Download ZIP**).
+2. Extract the downloaded `.zip` archive to a permanent folder on your computer (don't delete or move this folder after installing, since Chrome loads the extension from it).
+3. Open Chrome and go to `chrome://extensions`.
+4. Toggle **Developer mode** on in the top-right corner.
+5. Click **Load unpacked**.
+6. Select the extracted folder containing `manifest.json` (e.g., `reddit-thread-muter-main`).
+7. Click the puzzle-piece icon in Chrome's toolbar and **pin** **Reddit Post Notification Muter** for quick access.
+8. Refresh any already-open Reddit tabs once so the extension attaches cleanly.
+
+### Option 2: Clone with Git
+
+```bash
+git clone https://github.com/TurboFool/reddit-thread-muter.git
+```
+
+Then follow steps 3–8 above, selecting the cloned `reddit-thread-muter` folder.
+
+### Updating to a New Version
+
+- **If you downloaded a ZIP:** Download and extract the newer release over the same folder (or into a new folder, remove the old extension from `chrome://extensions`, and load the new one).
+- **If you cloned with Git:**
+  ```bash
+  cd reddit-thread-muter
+  git pull origin main
+  ```
+- Open `chrome://extensions`, click the **Reload** icon on **Reddit Post Notification Muter**, and refresh any open Reddit tabs. Your muted posts list and settings are preserved in `chrome.storage.local`.
+
+### Quick Start
+
+1. Make sure you are signed in to Reddit in Chrome.
+2. Open any Reddit post (or copy a post link) and click the extension icon in your toolbar—or use the **Mute my replies** button in the bottom-right corner of the post page.
+3. Click **`Mute Replies (N)`** to turn off reply notifications for your selected comments on that post.
+4. Visit `reddit.com/notifications` or `old.reddit.com/message/inbox` to use the inline **Mute post** buttons and optional muted-notification filter.
+
+> **Browser note:** This extension uses Manifest V3 and works in **Chrome, Brave, Edge, Arc, and Vivaldi** (`edge://extensions`, `brave://extensions`, etc., instead of `chrome://extensions`).
 
 ---
 

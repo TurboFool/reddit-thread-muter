@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Expanded GitHub installation, updating, quick-start, and Chromium browser instructions in `README.md`.
+- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) to run `npm test` on pushes and pull requests to `main`.
+
 ## [1.0.4] - 2026-12-24
 
 ### Fixed
