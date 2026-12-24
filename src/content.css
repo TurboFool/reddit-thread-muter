@@ -9,11 +9,12 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  align-self: center;
+  align-self: flex-start;
   gap: 4px;
   height: auto;
   max-height: 24px;
-  margin-left: 8px;
+  margin-top: 6px;
+  margin-left: 0;
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid rgba(255, 69, 0, 0.55);
@@ -28,32 +29,6 @@
   white-space: nowrap;
   box-sizing: border-box;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.rpm-mute-btn.rpm-mute-btn-header-right {
-  position: absolute !important;
-  top: 50% !important;
-  right: 16px !important;
-  transform: translateY(-50%) !important;
-  margin: 0 !important;
-  z-index: 2 !important;
-  background: #1a1f29;
-}
-
-.rpm-mute-btn.rpm-mute-btn-header-right:hover {
-  background: #ff4500;
-  color: #ffffff;
-  border-color: #ff4500;
-}
-
-.rpm-mute-btn.rpm-mute-btn-header-right.rpm-is-muted {
-  background: #132820;
-}
-
-.rpm-notif-row-positioned {
-  position: relative !important;
-  padding-right: 104px !important;
-  box-sizing: border-box !important;
 }
 
 .rpm-mute-btn:hover {

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-24
+
+### Fixed
+- **Reverted "Mute post" button to clean in-flow placement underneath each notification** (`src/content.js`, `src/content.css`):
+  - Removed absolute positioning and right-padding overrides that overlapped notification avatars/text on modern Reddit.
+  - Preserved the `v1.0.2` single-card scoping so buttons always hide cleanly with their notification and never duplicate or orphan.
+
 ## [1.0.2] - 2026-12-24
 
 ### Fixed

@@ -1363,8 +1363,6 @@
     }
 
     if (card.tagName !== 'A' && card.getRootNode() === document && !card.closest('a')) {
-      btn.classList.add('rpm-mute-btn-header-right');
-      card.classList.add('rpm-notif-row-positioned');
       card.appendChild(btn);
       return;
     }
@@ -1540,7 +1538,7 @@
 
       if (!processedAnchors.has(card) && !card.querySelector('.rpm-mute-btn')) {
         processedAnchors.add(card);
-        injectInlineMuteButton(card, anchor, postId);
+        injectInlineMuteButton(innerRow, anchor, postId);
       }
     }
 
