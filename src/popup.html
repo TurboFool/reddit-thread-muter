@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reddit Post Notification Muter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon32.png" alt="" class="logo" width="24" height="24" />
+          <div class="brand-text">
+            <h1>Post Notification Muter</h1>
+            <p class="subtitle">Mute all your replies on one thread</p>
+          </div>
+        </div>
+        <div id="auth-badge" class="auth-badge">Checking…</div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-current" class="tab active" type="button" role="tab" aria-selected="true">
+          Current Post
+        </button>
+        <button id="tab-muted" class="tab" type="button" role="tab" aria-selected="false">
+          Muted Posts (<span id="muted-count">0</span>)
+        </button>
+      </nav>
+
+      <main class="main">
+        <section id="panel-current" class="panel active" role="tabpanel">
+          <form id="scan-form" class="scan-form">
+            <input
+              id="post-input"
+              type="text"
+              placeholder="Paste Reddit post URL, /s/ share link, or ID"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="scan-btn" type="submit" class="btn btn-primary btn-sm">Scan</button>
+          </form>
+
+          <div id="status-banner" class="banner hidden" role="status"></div>
+
+          <div id="progress-wrap" class="progress-wrap hidden">
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="progress-label" class="progress-label"></div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            Open a Reddit post or paste a post URL above to find all of your comments on that thread.
+          </div>
+
+          <div id="post-section" class="post-section hidden">
+            <div id="post-card" class="post-card">
+              <a id="post-title" class="post-title" href="#" target="_blank" rel="noopener noreferrer"></a>
+              <div class="post-meta">
+                <span id="post-sub"></span>
+                <span id="post-stats"></span>
+              </div>
+            </div>
+
+            <div id="history-note" class="note hidden"></div>
+
+            <label id="post-self-wrap" class="toggle-row hidden">
+              <input id="post-self-check" type="checkbox" />
+              <span>Also include the post itself (you authored it)</span>
+            </label>
+
+            <div class="list-toolbar">
+              <span id="comment-count" class="list-count">0 comments</span>
+              <div class="toolbar-actions">
+                <button id="select-unmuted-btn" type="button" class="link-btn hidden">Select unmuted</button>
+                <button id="select-all-btn" type="button" class="link-btn">Select all</button>
+                <button id="deselect-all-btn" type="button" class="link-btn">Deselect</button>
+              </div>
+            </div>
+
+            <div id="comment-list" class="comment-list"></div>
+
+            <label class="toggle-row">
+              <input id="hide-in-inbox-check" type="checkbox" checked />
+              <span>Hide existing notifications from this post in Inbox</span>
+            </label>
+
+            <div class="action-bar">
+              <button id="turn-off-btn" type="button" class="btn btn-primary">
+                Mute Replies (0)
+              </button>
+              <button id="turn-on-btn" type="button" class="btn btn-secondary">
+                Unmute Replies (0)
+              </button>
+            </div>
+            <p id="action-hint" class="action-hint"></p>
+            <button id="retry-failed-btn" type="button" class="btn btn-danger-outline hidden">
+              Retry Failed (0)
+            </button>
+          </div>
+        </section>
+
+        <section id="panel-muted" class="panel" role="tabpanel">
+          <div id="muted-empty" class="empty-state">
+            No muted posts yet. Scan a Reddit thread and turn off notifications to track it here.
+          </div>
+          <div id="muted-list" class="muted-list"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <label class="footer-toggle">
+          <input id="setting-floating" type="checkbox" checked />
+          <span>Show button on Reddit posts</span>
+        </label>
+        <label class="footer-toggle">
+          <input id="setting-enhance" type="checkbox" checked />
+          <span>Enhance &amp; filter Notifications/Inbox</span>
+        </label>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

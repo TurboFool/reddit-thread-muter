@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Extension packaging / signing artifacts
+*.zip
+*.crx
+*.pem
+
+# Local env files
+.env
+.env.*

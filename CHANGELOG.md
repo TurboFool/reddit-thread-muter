@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to **Reddit Post Notification Muter** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-24
+
+### Added
+- **Manifest V3 Chrome Extension** with zero runtime dependencies and no build step required.
+- **Multi-Source Comment Discovery** (`src/lib/reddit-api.js`, `src/lib/url-parser.js`):
+  - Recursively walks the post JSON comment tree (`/comments/<id>.json`).
+  - Scans `/user/<name>/comments.json` history with smart early cutoff at the post's `created_utc`.
+  - Merges comments visible in the page DOM (including Shreddit Shadow DOM and Old Reddit).
+  - Supports `www`, `old`, `sh`, `new`, `redd.it`, `/gallery/`, mobile `/s/` share links, `t3_` fullnames, and bare post IDs.
+- **Automated Batch Muting & Unmuting** (`src/background.js`):
+  - Uses `/api/sendreplies` with the user's existing browser session (no API keys or passwords).
+  - Proxies same-origin requests through an open Reddit tab when available.
+  - Automatically refreshes modhash and falls back to `old.reddit.com` on `403`/`404`.
+  - Retries `429` rate limits using `Retry-After` or exponential backoff.
+- **Toolbar Popup** (`src/popup.html`, `src/popup.css`, `src/popup.js`):
+  - Auto-detects the active Reddit post tab or accepts pasted post URLs/IDs.
+  - Clear **`Mute Replies (N)`** / **`Re-mute Replies (N)`** / **`Unmute Replies (N)`** button labels with tooltips, contextual helper hint, status breakdown summary, and **`Select unmuted`** shortcut (`src/lib/selection-summary.js`).
+  - Failed-item retry button and **Muted Posts** tab to manage saved posts (toggle inbox hiding, Re-scan & Mute only unmuted comments, Unmute All, Remove).
+- **In-Page Post & Inbox Controls** (`src/content.js`, `src/content.css`):
+  - Floating Shadow DOM pill & drawer on post pages (plus inline `mute my replies` link on Old Reddit).
+  - One-click **Mute post** buttons on `/notifications` and `/message/*` items with optional auto-hiding.
+  - Compact fixed bottom-right Shadow DOM pill (`#rpm-inbox-banner-host`) showing hidden muted notification count with **Show**/**Hide** and dismiss (`×`) controls—never injected into Reddit's CSS Grid/Flexbox shell.
+  - Clean teardown of injected UI and hidden rows when **Enhance & filter Notifications/Inbox** is disabled.
+- **Pure-Node PNG Icon Generator** (`scripts/generate-icons.mjs`) producing `icons/icon{16,32,48,128}.png`.
+- **Unit & Manifest Test Suite** (`tests/*.test.js`) covering URL parsing, comment discovery, muting/fallback/retries, selection summaries, manifest/CSP integrity, and JS syntax validation.
+- **Project Documentation & Versioning Controls**: `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`, and `.gitignore`.
