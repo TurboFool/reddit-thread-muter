@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-24
+
+### Fixed
+- **Orphaned "Muted" pills & misplaced "Mute post" buttons** (`src/content.js`, `src/content.css`):
+  - Attached the button directly inside the full-width notification card (`card`) that is tagged and hidden, preventing duplicate/orphaned "Muted" pills from remaining visible when a muted row is hidden.
+  - Removed fragile `getBoundingClientRect()` right-offset calculation that matched full-row links and pushed buttons onto the left edge of notifications.
+  - Applied pure CSS right-edge vertical centering (`top: 50%; right: 16px; transform: translateY(-50%)`).
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

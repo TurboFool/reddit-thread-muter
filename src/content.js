@@ -1354,40 +1354,18 @@
     return best;
   }
 
-  function injectInlineMuteButton(row, anchor, postId) {
+  function injectInlineMuteButton(card, anchor, postId) {
     const btn = createInlineMuteButton(postId);
-    const oldButtons = row.querySelector(':scope > .entry .flat-list.buttons');
+    const oldButtons = card.querySelector(':scope > .entry .flat-list.buttons');
     if (oldButtons) {
       oldButtons.appendChild(el('li', null, [btn]));
       return;
     }
 
-    if (row.tagName !== 'A' && row.getRootNode() === document && !row.closest('a')) {
-      const host = findFullWidthNotificationHost(row);
+    if (card.tagName !== 'A' && card.getRootNode() === document && !card.closest('a')) {
       btn.classList.add('rpm-mute-btn-header-right');
-      host.classList.add('rpm-notif-row-positioned');
-
-      // Avoid overlapping any native right-side action/menu button on the row
-      const nativeRightBtns = host.querySelectorAll('button, [role="button"]');
-      let rightOffset = 16;
-      if (host.getBoundingClientRect) {
-        const hostRect = host.getBoundingClientRect();
-        for (const nb of nativeRightBtns) {
-          if (nb === btn || nb.classList.contains('rpm-mute-btn')) continue;
-          const nbRect = nb.getBoundingClientRect();
-          if (nbRect.width === 0 || nbRect.height === 0) continue;
-          const distFromRight = hostRect.right - nbRect.right;
-          if (distFromRight >= 0 && distFromRight < 60) {
-            rightOffset = Math.max(rightOffset, Math.round(hostRect.right - nbRect.left + 8));
-          }
-        }
-      }
-      btn.style.right = `${rightOffset}px`;
-      if (rightOffset > 16) {
-        host.style.setProperty('padding-right', `${rightOffset + 88}px`, 'important');
-      }
-
-      host.appendChild(btn);
+      card.classList.add('rpm-notif-row-positioned');
+      card.appendChild(btn);
       return;
     }
 
@@ -1551,14 +1529,18 @@
       const postId = extractPostIdFromHref(anchor.getAttribute('href') || anchor.href);
       if (!postId) continue;
 
-      const row = findNotificationRowContainer(anchor);
-      if (!row || row.tagName === 'BODY' || row.tagName === 'MAIN' || row === feedRoot) continue;
-      row.setAttribute('data-rpm-post-id', postId);
-      rowsToSync.set(row, postId);
+      const innerRow = findNotificationRowContainer(anchor);
+      if (!innerRow || innerRow.tagName === 'BODY' || innerRow.tagName === 'MAIN' || innerRow === feedRoot) continue;
+      const isOldRedditRow = innerRow.classList && innerRow.classList.contains('thing');
+      const card = isOldRedditRow ? innerRow : findFullWidthNotificationHost(innerRow);
+      if (!card || card.tagName === 'BODY' || card.tagName === 'MAIN' || card === feedRoot) continue;
 
-      if (!processedAnchors.has(row) && !row.querySelector('.rpm-mute-btn')) {
-        processedAnchors.add(row);
-        injectInlineMuteButton(row, anchor, postId);
+      card.setAttribute('data-rpm-post-id', postId);
+      rowsToSync.set(card, postId);
+
+      if (!processedAnchors.has(card) && !card.querySelector('.rpm-mute-btn')) {
+        processedAnchors.add(card);
+        injectInlineMuteButton(card, anchor, postId);
       }
     }
 

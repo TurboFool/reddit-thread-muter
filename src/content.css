@@ -31,12 +31,12 @@
 }
 
 .rpm-mute-btn.rpm-mute-btn-header-right {
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  transform: translateY(-50%);
-  margin-left: 0;
-  z-index: 2;
+  position: absolute !important;
+  top: 50% !important;
+  right: 16px !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  z-index: 2 !important;
   background: #1a1f29;
 }
 
