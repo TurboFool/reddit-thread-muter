@@ -1229,6 +1229,12 @@
       processedAnchors.delete(row);
       row.removeAttribute('data-rpm-post-id');
     }
+
+    const positionedHosts = querySelectorAllDeep('.rpm-notif-row-positioned');
+    for (const host of positionedHosts) {
+      host.classList.remove('rpm-notif-row-positioned');
+      host.style.removeProperty('padding-right');
+    }
   }
 
   function isInsideExcludedChrome(node) {
@@ -1318,6 +1324,36 @@
     return null;
   }
 
+  function findFullWidthNotificationHost(row) {
+    let best = row;
+    let curr = row.parentElement;
+    for (let depth = 0; depth < 6 && curr && curr !== document.body; depth++) {
+      const tag = (curr.tagName || '').toLowerCase();
+      const role = curr.getAttribute ? curr.getAttribute('role') : null;
+      if (
+        tag === 'ul' ||
+        tag === 'ol' ||
+        role === 'list' ||
+        tag === 'main' ||
+        tag === 'section' ||
+        tag === 'nav' ||
+        tag === 'aside' ||
+        tag === 'header' ||
+        tag === 'footer' ||
+        tag === 'body' ||
+        tag === 'a'
+      ) {
+        break;
+      }
+      if (isMultiItemContainer(curr)) {
+        break;
+      }
+      best = curr;
+      curr = curr.parentElement;
+    }
+    return best;
+  }
+
   function injectInlineMuteButton(row, anchor, postId) {
     const btn = createInlineMuteButton(postId);
     const oldButtons = row.querySelector(':scope > .entry .flat-list.buttons');
@@ -1327,7 +1363,31 @@
     }
 
     if (row.tagName !== 'A' && row.getRootNode() === document && !row.closest('a')) {
-      row.appendChild(btn);
+      const host = findFullWidthNotificationHost(row);
+      btn.classList.add('rpm-mute-btn-header-right');
+      host.classList.add('rpm-notif-row-positioned');
+
+      // Avoid overlapping any native right-side action/menu button on the row
+      const nativeRightBtns = host.querySelectorAll('button, [role="button"]');
+      let rightOffset = 16;
+      if (host.getBoundingClientRect) {
+        const hostRect = host.getBoundingClientRect();
+        for (const nb of nativeRightBtns) {
+          if (nb === btn || nb.classList.contains('rpm-mute-btn')) continue;
+          const nbRect = nb.getBoundingClientRect();
+          if (nbRect.width === 0 || nbRect.height === 0) continue;
+          const distFromRight = hostRect.right - nbRect.right;
+          if (distFromRight >= 0 && distFromRight < 60) {
+            rightOffset = Math.max(rightOffset, Math.round(hostRect.right - nbRect.left + 8));
+          }
+        }
+      }
+      btn.style.right = `${rightOffset}px`;
+      if (rightOffset > 16) {
+        host.style.setProperty('padding-right', `${rightOffset + 88}px`, 'important');
+      }
+
+      host.appendChild(btn);
       return;
     }
 

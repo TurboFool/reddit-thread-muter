@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reddit Post Notification Muter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find and turn off reply notifications for all of your comments on any specific Reddit post in one click.",
   "permissions": [
     "storage",

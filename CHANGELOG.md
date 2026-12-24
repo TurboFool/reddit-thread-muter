@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
+### Fixed
+- **Notification "Mute post" button alignment** (`src/content.js`, `src/content.css`):
+  - Positioned the inline button relative to the full-width single-item notification card (`findFullWidthNotificationHost`) instead of the shrunk inner text column.
+  - Vertically centered the button (`top: 50%; transform: translateY(-50%); right: 16px;`) with consistent right-edge alignment across all notifications and right padding to prevent text overlap.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added
